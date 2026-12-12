@@ -17,13 +17,15 @@
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
-	<string>3.0.0</string>
+	<string>4.0.0</string>
 	<key>CFBundleVersion</key>
-	<string>300</string>
+	<string>400</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Broadcast video without audio to your local sharing session when you start the camera.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>NetScan requires access to your local Wi-Fi network to scan connected devices, measure live upload/download traffic in KB/s, and display packet diagnostics.</string>
+	<string>NetScan requires access to your local Wi-Fi network to scan connected devices, share files, messages and live camera images, and connect to your paired Windows PC.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

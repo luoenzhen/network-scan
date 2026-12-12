@@ -8,7 +8,20 @@ NetScan discovers reachable IPv4 devices on a local network and provides TCP por
 
 ---
 
-## Version 3.0 (source, build 300)
+## Version 4.0 (source, build 400) - Share
+
+Settings is now the gear on Share. Use **Add documents** or **Add photo** to copy files into the private drive. Tap checkmarks to change visibility. Start a session, then scan the QR code or enter the full link including its trailing slash in a browser on the same Wi-Fi. No internet account or cloud relay is needed. Test the following before distributing a build:
+
+1. Download a selected document from another device. Uncheck it and verify it disappears. Enable uploads, send a file from the browser, and export the received copy with the iPhone share sheet. Uploaded files are private until selected. Swipe to delete a local copy. Files are limited to 16 MiB each; inbound sessions accept up to 100 files or 64 MiB.
+2. Paste text into the iPhone clipboard field and tap Send. In the browser choose Load latest, then Copy or Ctrl+C. Share text in reverse and tap Copy on the phone. Clipboard transfer is manual. Chat keeps the latest 60 messages in memory. Guests share a single identity.
+3. Start the rear camera explicitly. Check that a guest sees updated JPEG frames (approximately 2 fps, no audio), then stop and verify the image clears. Keep the phone unlocked and Share visible while broadcasting.
+4. End sharing, background NetScan or wait 15 minutes. The old link should fail, shared text and chat clear, and drive copies remain. The link is a bearer credential over unencrypted HTTP: use trusted private Wi-Fi only. No router port forwarding. Expiry cannot remove copies already downloaded.
+5. For network movies first use Apple Files > Browse > More > Connect to Server to add your SMB share. Choose Play from Files or NAS and select a compatible video. Provider caching and AVPlayer codec support apply. This picker is independent of the 16 MiB drive limit.
+6. Follow the [Windows pairing guide](WindowsRemote/README.md) for pointer, text, presentation, power and wake controls. These controls use a separate HTTPS connection.
+
+Run node Scripts/test_share_page.js for the browser fixture. The UI, network permissions, camera and Windows input still need a real device smoke test.
+
+## Version 3.0 (build 300)
 
 - **2.0:** Tap the dashboard health ring to check once or run the adaptive Cloudflare download/upload test (up to 52 MB of payload, cellular disabled). The short 5 MB Diagnose check remains separate. The extra latency probe may fall outside very fast transfers.
 - **2.1:** Foreground checks repeat 30 seconds after each measurement. Compare profiles over 24 hours, 7 or 30 days. Review jitter, sampled traffic, missed checks and share a report without network identifiers. When a monitored connection drops, offline checks stay with its previous profile until another path appears. Cellular has its own profile. Hidden network names can make similar networks indistinguishable. Retention: up to 12,000 recent observations within 30 days.

@@ -2,7 +2,7 @@
 //  MainTabView.swift
 //  NetScan
 //
-//  Root navigation tab bar linking Dashboard, Devices, Health, Tools, and Settings.
+//  Root navigation tab bar linking Dashboard, Devices, Health, Tools, and Share.
 //
 
 import SwiftUI
@@ -45,9 +45,9 @@ public struct MainTabView: View {
                 }
                 .tag(3)
             
-            SettingsView()
+            ShareHub()
                 .tabItem {
-                    Label("Settings", systemImage: "gearshape")
+                    Label("Share", systemImage: "square.and.arrow.up")
                 }
                 .tag(4)
         }
