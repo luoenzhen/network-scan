@@ -40,7 +40,7 @@ jobs:
 
       - name: Archive iOS App
         run: |
-          mkdir -p build/Payload
+          mkdir -p build
           
           xcodebuild archive \
             -project NetScan/NetScan.xcodeproj \
@@ -62,9 +62,18 @@ jobs:
           python3 Scripts/package_ipa.py build/NetScan.xcarchive/Products/Applications/NetScan.app --output build/NetScan.ipa
 
           test -x build/NetScan.xcarchive/Products/Applications/NetScan.app/PlugIns/NetScanHealth.appex/NetScanHealth
-          cp -R build/NetScan.xcarchive/Products/Applications/NetScan.app build/Payload/NetScan.app
-          mv build/Payload/NetScan.app/PlugIns/NetScanHealth.appex build/NetScanHealth.appex
-          python3 Scripts/package_ipa.py build/Payload/NetScan.app --output build/NetScan-no-widget.ipa
+          staging="$(mktemp -d "$RUNNER_TEMP/netscan.XXXXXX")"
+          cp -R build/NetScan.xcarchive/Products/Applications/NetScan.app "$staging/NetScan.app"
+          mv "$staging/NetScan.app/PlugIns/NetScanHealth.appex" "$staging/NetScanHealth.appex"
+          python3 Scripts/package_ipa.py "$staging/NetScan.app" --output build/NetScan-no-widget.ipa
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          for name, widget in [("NetScan", True), ("NetScan-no-widget", False)]:
+              with ZipFile(f"build/{name}.ipa") as ipa:
+                  assert ipa.testzip() is None
+                  assert "Payload/NetScan.app/NetScan" in ipa.namelist()
+                  assert ("Payload/NetScan.app/PlugIns/NetScanHealth.appex/NetScanHealth" in ipa.namelist()) == widget
+          PY
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
