@@ -1,6 +1,16 @@
 import XCTest
 
 final class DeviceDetailUITests: XCTestCase {
+    func testDirectPlanShortcut() {
+        let app = XCUIApplication()
+        app.launchEnvironment["NETSCAN_UI_TESTING"] = "1"
+        app.launch()
+        let entry = app.buttons["dashboard-nbn"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        entry.tap()
+        XCTAssertTrue(app.buttons["Test against plan"].waitForExistence(timeout: 8))
+    }
+
     func testOpenNetworkAnalysis() {
         let app = XCUIApplication()
         app.launchEnvironment["NETSCAN_UI_TESTING"] = "1"

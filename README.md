@@ -1,6 +1,6 @@
 # NetScan: iOS Local Network Diagnostics
 
-**Install from [GitHub Actions](https://github.com/luoenzhen/network-scan/actions/workflows/build-ipa.yml)**: select a successful run and extract its versioned IPA artifact. The repository root IPA and example AltStore feed are v1, not updates. For build 501, open Network analysis directly on Dashboard.
+**Install from [GitHub Actions](https://github.com/luoenzhen/network-scan/actions/workflows/build-ipa.yml)**: select a successful run and extract its versioned IPA artifact. The repository root IPA and example AltStore feed are v1, not updates. For build 502, open Network analysis directly on Dashboard.
 
 A native iOS network audit and diagnostic application designed for iPhone and sideloadable via **AltStore**, **Sideloadly**, or **Xcode**.
 

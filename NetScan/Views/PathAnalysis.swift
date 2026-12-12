@@ -72,6 +72,10 @@ struct PathReading {
 }
 
 @MainActor struct PathAnalysis: View {
+    let planFirst: Bool
+
+    init(planFirst: Bool = false) { self.planFirst = planFirst }
+
     @EnvironmentObject var monitor: HealthMonitor
     @ObservedObject var network = NetworkInterfaceService.shared
     @Environment(\.scenePhase) var phase
@@ -90,11 +94,36 @@ struct PathReading {
 
     var body: some View {
         List {
+            if planFirst {
+                plan
+            } else {
+                diagnostics
+            }
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .navigationTitle(planFirst ? "NBN speed" : "Network analysis").navigationBarTitleDisplayMode(.inline)
+        .onDisappear { cancel() }
+        .onChange(of: phase) { if $0 == .background { cancel() } }
+        .onChange(of: HealthMonitor.profile(network.currentInterface)) { _ in cancel(); reading = nil }
+        .confirmationDialog("Uses up to 52 MB on Wi-Fi. Pause other transfers for a baseline.", isPresented: $confirm, titleVisibility: .visible) {
+            Button("Start test") { monitor.run(speed: true) }
+        }
+    }
+
+    @ViewBuilder private var diagnostics: some View {
             Section {
-                TextField("Destination hostname", text: $host).keyboardType(.URL).textInputAutocapitalization(.never)
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("Connection check", systemImage: "waveform.path.ecg").font(.headline)
+                    Text("Compare your gateway and a website, then review IPv4, IPv6, DNS and VPN results.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }.padding(.vertical, 5)
+                TextField("Destination hostname", text: $host).accessibilityLabel("Destination hostname").keyboardType(.URL).textInputAutocapitalization(.never)
                     .autocorrectionDisabled().disabled(task != nil).onChange(of: host) { _ in reading = nil }
                 if task == nil {
-                    Button("Find bottlenecks") { run() }.disabled(monitor.busy)
+                    Button { run() } label: {
+                        Text("Find bottlenecks").fontWeight(.semibold).frame(maxWidth: .infinity, minHeight: 34)
+                    }.buttonStyle(.borderedProminent).disabled(monitor.busy || host.isEmpty)
+                    if monitor.busy { Text("Wait for the current health check to finish.").font(.caption) }
                 } else {
                     ProgressView("Comparing paths…")
                     Button("Cancel", role: .cancel) { cancel() }
@@ -120,20 +149,18 @@ struct PathReading {
                 }
                 privacy(r)
             }
-            plan
             Section("Explore") {
-                NavigationLink("Mesh walk test") { MeshWalk() }
-                NavigationLink("Room performance map") { RoomMap() }
-                NavigationLink("Router data & configuration") { RouterAnalysis() }
+                NavigationLink { MeshWalk() } label: { Label("Mesh walk test", systemImage: "figure.walk") }
+                NavigationLink { RoomMap() } label: { Label("Room performance map", systemImage: "map") }
+                NavigationLink { RouterAnalysis() } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("Router data & configuration", systemImage: "wifi.router")
+                        Text("Import a report for device traffic, channel activity and routes.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
             }
-        }
-        .navigationTitle("Network analysis").navigationBarTitleDisplayMode(.inline)
-        .onDisappear { cancel() }
-        .onChange(of: phase) { if $0 == .background { cancel() } }
-        .onChange(of: HealthMonitor.profile(network.currentInterface)) { _ in cancel(); reading = nil }
-        .confirmationDialog("Uses up to 52 MB on Wi-Fi. Pause other transfers for a baseline.", isPresented: $confirm, titleVisibility: .visible) {
-            Button("Start test") { monitor.run(speed: true) }
-        }
+            plan
     }
     private func privacy(_ r: PathReading) -> some View {
         Section("DNS privacy & VPN comparison") {
@@ -159,10 +186,12 @@ struct PathReading {
     }
     private var plan: some View {
         Section("NBN plan & congestion") {
+            Text("Enter the speeds on your plan to compare them with this connection.").font(.subheadline).foregroundStyle(.secondary)
             planField("Download Mbps", $down)
             planField("Upload Mbps", $up)
             Button("Test against plan") { confirm = true }
                 .disabled(monitor.busy || monitor.watching || task != nil || !network.currentInterface.isLAN || down <= 0 || up <= 0)
+            if !network.currentInterface.isLAN { Text("Connect to Wi-Fi or Ethernet to test your plan.").font(.caption) }
             if monitor.busy { ProgressView() }
             if monitor.watching { Text("Stop monitoring in Health before the speed test.") }
             if !monitor.message.isEmpty { Text(monitor.message) }

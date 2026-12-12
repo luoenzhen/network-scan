@@ -11,7 +11,7 @@ public struct DashboardView: View {
     @ObservedObject var viewModel: DashboardViewModel
     @ObservedObject var deviceListVM: DeviceListViewModel
     @Binding var selectedTab: Int
-    @State private var navigateToDevices = false
+    
     @EnvironmentObject private var health: HealthMonitor
     
     public init(viewModel: DashboardViewModel, deviceListVM: DeviceListViewModel, selectedTab: Binding<Int> = .constant(0)) {
@@ -30,99 +30,28 @@ public struct DashboardView: View {
         }
     }
     
-    private var statusColor: Color {
-        if viewModel.networkInfo.isLAN {
-            return .blue
-        } else if viewModel.networkInfo.isConnected {
-            return .orange
-        } else {
-            return .secondary
-        }
-    }
-    
-    private var badgeColor: Color {
-        if viewModel.networkInfo.isLAN {
-            return .green
-        } else if viewModel.networkInfo.isConnected {
-            return .orange
-        } else {
-            return .red
-        }
-    }
-    
-    private var badgeTitle: String {
-        if viewModel.networkInfo.isLAN {
-            return "Online"
-        } else if viewModel.networkInfo.isConnected {
-            return "Cellular"
-        } else {
-            return "Offline"
-        }
-    }
-    
-    public var body: some View {
-        NavigationView {
-            ScrollView {
-                VStack(spacing: 20) {
-                    NavigationLink(destination: PathAnalysis()) {
-                        HStack(spacing: 12) {
-                            Image(systemName: "waveform.path.ecg").font(.title2)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text("Network analysis").font(.headline)
-                                Text("Find bottlenecks · Mesh walk · NBN")
-                                    .font(.subheadline).foregroundColor(.secondary)
-                                Text("NetScan 5.0.1 · Build 501").font(.caption.monospacedDigit())
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                        }
-                        .padding().background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
-                    }.accessibilityIdentifier("dashboard-analysis")
-                    Button { selectedTab = 2 } label: {
-                        HealthCard(sample: health.rows.last { $0.profile == HealthMonitor.profile(viewModel.networkInfo) })
-                            .padding().background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18))
-                    }.buttonStyle(.plain)
-                    // Network Connection Status Card (Wi-Fi vs Cellular vs Disconnected)
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack {
-                            ZStack {
-                                Circle()
-                                    .fill(statusColor.opacity(0.15))
-                                    .frame(width: 44, height: 44)
-                                Image(systemName: statusIcon)
-                                    .font(.title3)
-                                    .foregroundColor(statusColor)
-                            }
-                            
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(viewModel.networkInfo.ssid)
-                                    .font(.headline)
-                                    .fontWeight(.bold)
-                                Text(viewModel.networkInfo.interfaceType)
-                                    .font(.subheadline)
-                                    .foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            
-                            HStack(spacing: 6) {
-                                Circle()
-                                    .fill(badgeColor)
-                                    .frame(width: 8, height: 8)
-                                Text(badgeTitle)
-                                    .font(.caption)
-                                    .fontWeight(.semibold)
-                                    .foregroundColor(badgeColor)
-                            }
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(badgeColor.opacity(0.12))
-                            .cornerRadius(12)
-                        }
-                        
-                        Divider()
-                        
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var connection: some View {
+        let info = viewModel.networkInfo
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                Image(systemName: statusIcon)
+                    .font(.title2.weight(.semibold))
+                    .frame(width: 48, height: 48)
+                    .background(.white.opacity(0.14), in: Circle())
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(info.isConnected ? info.interfaceType : "Offline")
+                        .font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                    Text(info.isConnected ? info.ssid : "No connection")
+                        .font(.title3.bold()).textSelection(.enabled)
+                }
+                Spacer()
+            }
+            if info.isConnected {
+                DisclosureGroup {
                         // Interface Specs Grid
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 240 : 140))], spacing: 12) {
                             if viewModel.networkInfo.isLAN {
                                 metricItem(label: "IP Address", value: viewModel.networkInfo.ipAddress, icon: "iphone")
                                 metricItem(label: "Subnet Mask", value: viewModel.networkInfo.subnetMask, icon: "square.grid.3x3")
@@ -133,35 +62,71 @@ public struct DashboardView: View {
                                 metricItem(label: "Network Mode", value: "Mobile WAN (4G/5G)", icon: "antenna.radiowaves.left.and.right")
                                 metricItem(label: "Local Subnet", value: "None (Cellular)", icon: "network.slash")
                                 metricItem(label: "LAN Status", value: "No Wi-Fi Connected", icon: "wifi.exclamationmark")
-                            } else {
-                                metricItem(label: "Status", value: "Offline", icon: "bolt.slash")
-                                metricItem(label: "Network", value: "No Connection", icon: "antenna.radiowaves.left.and.right.slash")
-                                metricItem(label: "Local Subnet", value: "None", icon: "network.slash")
-                                metricItem(label: "LAN Status", value: "Disconnected", icon: "wifi.slash")
                             }
-                        }
-                    }
-                    .padding()
-                    .background(Color(.secondarySystemBackground))
-                    .cornerRadius(18)
-                    
-                    // Live Traffic Speeds (Upload / Download in KB/s)
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack {
-                            Text("This Device's Network Traffic")
-                                .font(.headline)
-                            Spacer()
-                            Text("Updated every 1s")
-                                .font(.caption2)
-                                .foregroundColor(.secondary)
-                        }
-                        
-                        NetworkSpeedGaugeView(
-                            uploadKbps: viewModel.uploadSpeedKbps,
-                            downloadKbps: viewModel.downloadSpeedKbps
-                        )
-                    }
-                    
+                        }.padding(.vertical, 10)
+                } label: {
+                    Text("Connection details").font(.subheadline.bold())
+                }.tint(.white)
+            }
+        }
+        .foregroundColor(.white)
+        .padding(18)
+        .background(LinearGradient(colors: [Color(red: 0.06, green: 0.15, blue: 0.30),
+                                            Color(red: 0.02, green: 0.37, blue: 0.41)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: RoundedRectangle(cornerRadius: 22))
+    }
+
+    private func tile(_ title: String, _ subtitle: String, _ symbol: String, _ color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Image(systemName: symbol).font(.title3).foregroundColor(color)
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption.bold()).foregroundColor(.secondary)
+            }.padding(.bottom, 4)
+            Text(title).font(.headline)
+            Text(subtitle).font(.caption).foregroundColor(.secondary)
+        }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(14)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .contentShape(Rectangle())
+    }
+
+    private var diagnostics: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("Diagnostics").font(.title2.bold())
+            layout {
+                NavigationLink { PathAnalysis() } label: {
+                    tile("Network analysis", "Bottlenecks, DNS & VPN", "waveform.path.ecg", .blue)
+                }.accessibilityIdentifier("dashboard-analysis")
+                NavigationLink { PathAnalysis(planFirst: true) } label: {
+                    tile("NBN speed", "Plan & congestion", "speedometer", .indigo)
+                }.accessibilityIdentifier("dashboard-nbn")
+            }.fixedSize(horizontal: false, vertical: true)
+            layout {
+                NavigationLink { MeshWalk() } label: {
+                    tile("Mesh walk", "Test Wi-Fi by room", "figure.walk", .teal)
+                }
+                NavigationLink { RouterAnalysis() } label: {
+                    tile("Router data", "Settings & reports", "wifi.router", .orange)
+                }
+            }.fixedSize(horizontal: false, vertical: true)
+        }.buttonStyle(.plain)
+    }
+
+    public var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 18) {
+                    connection
+                    diagnostics
+                    Button { selectedTab = 2 } label: {
+                        HealthCard(sample: health.rows.last { $0.profile == HealthMonitor.profile(viewModel.networkInfo) })
+                            .padding().background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+                    }.buttonStyle(.plain)
                     // Discovered Devices Quick Summary Card
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
@@ -296,18 +261,37 @@ public struct DashboardView: View {
                         }
                     }
                     .padding()
-                    .background(Color(.secondarySystemBackground))
+                    .background(Color(.secondarySystemGroupedBackground))
                     .cornerRadius(18)
+                    // Live Traffic Speeds (Upload / Download in KB/s)
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack {
+                            Text("Live traffic")
+                                .font(.headline)
+                            Spacer()
+                            Text("Updated every 1s")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                        }
+                        
+                        NetworkSpeedGaugeView(
+                            uploadKbps: viewModel.uploadSpeedKbps,
+                            downloadKbps: viewModel.downloadSpeedKbps
+                        )
+                    }
+                    
                 }
                 .padding()
             }
+            .background(Color(.systemGroupedBackground))
             .navigationTitle("NetScan")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(action: {
                         viewModel.refreshInterface()
                     }) {
-                        Image(systemName: "arrow.triangle.2.circlepath")
+                        Image(systemName: "arrow.clockwise").accessibilityLabel("Refresh connection")
                     }
                 }
             }
@@ -318,15 +302,15 @@ public struct DashboardView: View {
         HStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.footnote)
-                .foregroundColor(.secondary)
+                .foregroundColor(.white.opacity(0.85))
             VStack(alignment: .leading, spacing: 1) {
                 Text(label)
                     .font(.caption2)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(.white.opacity(0.85))
                 Text(value)
                     .font(.caption)
                     .fontWeight(.bold)
-                    .lineLimit(1)
+                    .textSelection(.enabled)
                     .minimumScaleFactor(0.8)
             }
             Spacer()
