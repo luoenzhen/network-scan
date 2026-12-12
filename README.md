@@ -8,7 +8,27 @@ NetScan discovers reachable IPv4 devices on a local network and provides TCP por
 
 ---
 
-## Version 4.0 (source, build 400) - Share
+## Version 5.0 (source, build 500) - Network analysis
+
+Open Health > Network analysis. Find bottlenecks compares the local gateway, public TCP replies, DNS and a destination HTTPS HEAD request. The public checks contact Cloudflare, Google and Akamai. The DNS observation is resolver egress, not a reliable test for encryption or leaks. Save an in-memory VPN-off baseline, enable your VPN and repeat on the same connection. Mesh walk uses room labels and TCP checks. Access point identity may be unavailable without iOS entitlements and permission; latency alone cannot establish a handoff.
+
+Edit the 800/40 Mbps example plan to match your service. Test against plan compares throughput against those numbers. Loaded TCP samples are collected during each timed transfer attempt, not during the initial sizing request. Missing results mean the transfer failed or no probe completed in time. Compare multiple runs near the router and over Ethernet before attributing a slowdown to the ISP.
+
+### Router reports
+
+Health > Network analysis > Router data & configuration accepts normalized JSON up to 2 MB. Use Explore example report for the format. No vendor login or live router polling is implemented. Device counters, service relationships, channel activity, regional hops and router settings come from the report, not from the phone. Only import data from your own network. Do not import router configuration backups.
+
+To calculate device rates, export two snapshots from a gateway that supplies cumulative per-device byte counters. Normalize both to CSV as below. Time must be identical within each file. Name must be unique and stable. Directions are from the device perspective. Services is optional and should list known dependencies only.
+
+~~~csv
+time,name,downloadBytes,uploadBytes,services
+2026-12-12T09:00:00+10:00,TV,1000000,30000,DNS;Media server
+2026-12-12T09:00:00+10:00,Laptop,300000,90000,DNS
+~~~
+
+Run python3 Companion/router_report.py before.csv after.csv home.json --network Home and open the new JSON in the importer. Missing devices and counter resets are omitted. Use the template to add measured radios, ordered route region labels and known boolean settings. Empty arrays or an empty settings object mean no data. Reported radio airtime cannot distinguish your own traffic from neighboring networks.
+
+## Version 4.0 (build 400) - Share
 
 Settings is now the gear on Share. Use **Add documents** or **Add photo** to copy files into the private drive. Tap checkmarks to change visibility. Start a session, then scan the QR code or enter the full link including its trailing slash in a browser on the same Wi-Fi. No internet account or cloud relay is needed. Test the following before distributing a build:
 

@@ -10,6 +10,7 @@ struct HealthSample: Codable, Identifiable {
     var down: Double?
     var up: Double?
     var loaded: Double?
+    var uploadLoaded: Double?
     var received: UInt64?
     var sent: UInt64?
 
@@ -63,10 +64,10 @@ struct HealthSummary {
         for event in incidents {
             lines.append("Unanswered \(iso.string(from: event.start)) → \(event.end.map { iso.string(from: $0) } ?? "recovery unknown")")
         }
-        lines.append("UTC,TCP ms,DNS,router,download Mbps,upload Mbps,loaded ms")
+        lines.append("UTC,TCP ms,DNS,router,download Mbps,upload Mbps,download loaded ms,upload loaded ms")
         for row in rows {
             func value(_ n: Double?) -> String { n.map { String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), $0) } ?? "" }
-            lines.append([iso.string(from: row.date),value(row.latency),String(row.dns),row.router.map { String($0) } ?? "",value(row.down),value(row.up),value(row.loaded)].joined(separator: ","))
+            lines.append([iso.string(from: row.date),value(row.latency),String(row.dns),row.router.map { String($0) } ?? "",value(row.down),value(row.up),value(row.loaded),value(row.uploadLoaded)].joined(separator: ","))
         }
         return lines.joined(separator: "\n")
     }

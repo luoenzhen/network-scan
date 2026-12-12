@@ -21,11 +21,39 @@ enum SpeedCheck {
         return NetworkTroubleshooter.megabitsPerSecond(bytes: bytes, seconds: ProcessInfo.processInfo.systemUptime - start)
     }
 
-    static func adaptive(upload: Bool) async -> Double? {
-        guard let pilot = await measure(upload: upload, bytes: 1_000_000), !Task.isCancelled else { return nil }
-        let cap = upload ? 10 : 40
-        let size = Int(min(Double(cap), max(1, pilot / 4)))
-        return await measure(upload: upload, bytes: size * 1_000_000)
+    private enum Event {
+        case transfer(Double?, TimeInterval)
+        case probe(Double?, TimeInterval)
+    }
+    static func adaptive(upload: Bool) async -> (Double?, Double?) {
+        guard let pilot = await measure(upload: upload, bytes: 1_000_000), !Task.isCancelled else { return (nil,nil) }
+        let size = Int(min(upload ? 10.0 : 40.0, max(1, pilot / 4)))
+        return await withTaskGroup(of: Event.self) { group in
+            group.addTask {
+                let rate = await measure(upload: upload, bytes: size * 1_000_000)
+                return .transfer(rate, ProcessInfo.processInfo.systemUptime)
+            }
+            for delay in [40, 200, 500, 1000, 1600] {
+                group.addTask {
+                    do { try await Task.sleep(nanoseconds: UInt64(delay) * 1_000_000) }
+                    catch { return .probe(nil, 0) }
+                    let ms = await NetworkTroubleshooter.live.internet()
+                    return .probe(ms, ProcessInfo.processInfo.systemUptime)
+                }
+            }
+            var rate: Double?
+            var end = 0.0
+            var samples = [(Double, TimeInterval)]()
+            for await event in group {
+                switch event {
+                case let .transfer(value, time):
+                    rate = value; end = time; group.cancelAll()
+                case let .probe(value, time):
+                    if let value { samples.append((value, time)) }
+                }
+            }
+            return (rate, rate == nil ? nil : AnalysisMath.median(samples.filter { $0.1 <= end }.map { $0.0 }))
+        }
     }
 }
 
@@ -100,11 +128,8 @@ enum SpeedCheck {
         var row = HealthSample(profile: key, latency: latency, dns: resolved != nil, router: gateway)
         guard !Task.isCancelled else { return }
         if speed && info.isLAN {
-            async let down = SpeedCheck.adaptive(upload: false)
-            try? await Task.sleep(nanoseconds: 400_000_000)
-            row.loaded = await checks.internet()
-            row.down = await down
-            if !Task.isCancelled { row.up = await SpeedCheck.adaptive(upload: true) }
+            (row.down, row.loaded) = await SpeedCheck.adaptive(upload: false)
+            if !Task.isCancelled { (row.up, row.uploadLoaded) = await SpeedCheck.adaptive(upload: true) }
         }
         guard !Task.isCancelled else { return }
         guard observed == Self.profile(NetworkInterfaceService.shared.currentInterface) else {

@@ -43,6 +43,9 @@ struct HealthCard: View {
         NavigationStack {
             List {
                 Section {
+                    NavigationLink { PathAnalysis() } label: {
+                        Label("Network analysis", systemImage: "waveform.path.ecg")
+                    }
                     HealthCard(sample: monitor.rows.last { $0.profile == current })
                     if monitor.busy { ProgressView("Measuring…") }
                     Button("Check now") { monitor.run() }.disabled(monitor.busy)
