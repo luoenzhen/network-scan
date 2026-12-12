@@ -8,7 +8,7 @@ let package = Package(
     products: [.library(name: "NetScanCore", targets: ["NetScanCore"])],
     targets: [
         .target(name: "NetScanCore", path: "NetScan",
-                exclude: ["App", "Views", "Resources", "NetScan.xcodeproj"]),
+                exclude: ["Widget", "App", "Views", "Resources", "NetScan.xcodeproj"]),
         .testTarget(name: "NetScanCoreTests", dependencies: ["NetScanCore"], path: "Tests/NetScanCoreTests")
     ]
 )

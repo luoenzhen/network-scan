@@ -10,11 +10,11 @@ on:
 jobs:
   build:
     name: Build & Package NetScan IPA
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Select Xcode Version
         run: |
@@ -26,6 +26,7 @@ jobs:
       - name: Run Regression Tests
         run: |
           python3 Scripts/test_project.py
+          python3 Companion/test_monitor.py
           plutil -lint NetScan/NetScan.xcodeproj/project.pbxproj
           swift test
           swift test -c release
@@ -60,11 +61,16 @@ jobs:
         run: |
           python3 Scripts/package_ipa.py build/NetScan.xcarchive/Products/Applications/NetScan.app --output build/NetScan.ipa
 
+          test -x build/NetScan.xcarchive/Products/Applications/NetScan.app/PlugIns/NetScanHealth.appex/NetScanHealth
+          cp -R build/NetScan.xcarchive/Products/Applications/NetScan.app build/Payload/NetScan.app
+          mv build/Payload/NetScan.app/PlugIns/NetScanHealth.appex build/NetScanHealth.appex
+          python3 Scripts/package_ipa.py build/Payload/NetScan.app --output build/NetScan-no-widget.ipa
+
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
           name: NetScan-ipa
-          path: build/NetScan.ipa
+          path: build/NetScan*.ipa
           if-no-files-found: error
 
       - name: Upload UI Test Results

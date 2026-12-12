@@ -219,7 +219,7 @@ public final class DeviceInventory {
     public func recordScan(id: UUID, network: String, devices: [NetworkDevice], date: Date = Date()) {
         state.scans.insert(ScanSnapshot(id: id, network: network, date: date, identityCoverage: .pending,
                                        serviceCoverage: .pending, devices: devices.map(DeviceObservation.init)), at: 0)
-        state.scans = Array(state.scans.prefix(20))
+        state.scans = Array(state.scans.prefix(min(200, max(20, UserDefaults.standard.integer(forKey: "scanRetention")))))
         persist()
     }
 

@@ -8,6 +8,16 @@ NetScan discovers reachable IPv4 devices on a local network and provides TCP por
 
 ---
 
+## Version 3.0 (source, build 300)
+
+- **2.0:** Tap the dashboard health ring to check once or run the adaptive Cloudflare download/upload test (up to 52 MB of payload, cellular disabled). The short 5 MB Diagnose check remains separate. The extra latency probe may fall outside very fast transfers.
+- **2.1:** Foreground checks repeat 30 seconds after each measurement. Compare profiles over 24 hours, 7 or 30 days. Review jitter, sampled traffic, missed checks and share a report without network identifiers. When a monitored connection drops, offline checks stay with its previous profile until another path appears. Cellular has its own profile. Hidden network names can make similar networks indistinguishable. Retention: up to 12,000 recent observations within 30 days.
+- **2.2:** Health > Device map groups discovered devices by room or type. Tap a bell to watch an inventory entry; enable Watch in Devices for repeated foreground scans. Room map stores one local floor plan with measured points. Replacing the image clears the points.
+- **2.3:** Smart home & IPv6 compares vendor HTTPS, DNS, IPv6 and router responses on manually selected connections. Generated packets now live in Health > Learn.
+- **3.0:** [Pi monitor setup](Companion/README.md). The Pi logs independently and provides the last 24 hours on demand.
+
+For a signed widget build, configure a unique shared App Group for both targets in Xcode, replace group.com.netscan.app in Shared.entitlements, HealthMonitor.swift and HealthWidget.swift together, and sign both bundle IDs. If your sideloading profile cannot preserve App Groups, use the CI no-widget IPA.
+
 ## 📱 Features
 
 1. **Subnet Device Discovery & Identification**
@@ -42,7 +52,7 @@ NetScan discovers reachable IPv4 devices on a local network and provides TCP por
 
 5. **Saved Device Labels, History, and Reports**
    - Edit a device to save a name, location, notes, and your recognition of it. Labels remain separate from manufacturer estimates and do not suppress service risks.
-   - Stores a versioned inventory file locally in Application Support and the latest 20 completed discovery snapshots. Cancelled discovery does not become a completed scan; cancelled identity/service work leaves explicit incomplete coverage on a completed discovery.
+   - Stores a versioned inventory file locally in Application Support and the latest 20 (configurable up to 200) completed discovery snapshots. Cancelled discovery does not become a completed scan; cancelled identity/service work leaves explicit incomplete coverage on a completed discovery.
    - Matches supplied MAC addresses first, then unique hostnames, then addresses within a network profile. MAC conflicts create separate records. Hostname/address associations are clearly marked for verification and do not inherit recognition. An unavailable network name also makes the association tentative. iOS privacy limits mean networks with identical visible addressing can be indistinguishable; these associations are not proof of identity.
    - History shows new observations, devices not seen, matching-device address changes, and port changes only where both scans received definite responses. Unanswered probes are inconclusive, not evidence that a service closed.
    - Identification evidence shows source and observation time, distinguishes inferred classifications and self-reported names/headers, and warns that an OUI can identify a module rather than an appliance.
@@ -54,7 +64,7 @@ NetScan discovers reachable IPv4 devices on a local network and provides TCP por
 6. **Siri and Shortcuts**
    - **Scan Network** opens NetScan on Devices and starts a scan.
    - **Probe Host** checks a host's TCP port and reports the response time without opening the app.
-   - A Home Screen widget is not included; it needs a separate widget extension target.
+   - The optional NetScanHealth widget shows the latest iPhone score and check time.
 
 7. **AltStore & Sideloading Ready**
    - Pre-configured `Info.plist` with required iOS network privacy keys (`NSLocalNetworkUsageDescription` and `NSBonjourServices`).

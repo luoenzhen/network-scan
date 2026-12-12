@@ -5,12 +5,26 @@
 	};
 	objectVersion = 56;
 	objects = {
+        F00000000000000000000001 /* HealthWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget/HealthWidget.swift; sourceTree = SOURCE_ROOT; };
+        F00000000000000000000002 /* HealthWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001; };
+        F00000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; path = NetScanHealth.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+        F00000000000000000000004 = {isa = PBXBuildFile; fileRef = F00000000000000000000003; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+        F00000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (F00000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
+        F00000000000000000000006 = {isa = PBXNativeTarget; buildConfigurationList = F00000000000000000000007; buildPhases = (F00000000000000000000005, ); buildRules = (); dependencies = (); name = NetScanHealth; productName = NetScanHealth; productReference = F00000000000000000000003; productType = "com.apple.product-type.app-extension"; };
+        F00000000000000000000007 = {isa = XCConfigurationList; buildConfigurations = (F00000000000000000000008, F00000000000000000000009, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+        F0000000000000000000000A = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (F00000000000000000000004, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+        F0000000000000000000000B = {isa = PBXTargetDependency; target = F00000000000000000000006; targetProxy = F0000000000000000000000C; };
+        F0000000000000000000000C = {isa = PBXContainerItemProxy; containerPortal = 110100002C00000100000001; proxyType = 1; remoteGlobalIDString = F00000000000000000000006; remoteInfo = NetScanHealth; };
+        F00000000000000000000008 = {isa = XCBuildConfiguration; buildSettings = { APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = Widget/Shared.entitlements; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Widget/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.netscan.app.health; PRODUCT_NAME = NetScanHealth; CURRENT_PROJECT_VERSION = 300; MARKETING_VERSION = 3.0.0; SWIFT_VERSION = 5.0; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; }; name = Debug; };
+        F00000000000000000000009 = {isa = XCBuildConfiguration; buildSettings = { APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_ENTITLEMENTS = Widget/Shared.entitlements; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Widget/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.netscan.app.health; PRODUCT_NAME = NetScanHealth; CURRENT_PROJECT_VERSION = 300; MARKETING_VERSION = 3.0.0; SWIFT_VERSION = 5.0; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"; }; name = Release; };
+
 
 /* Begin PBXBuildFile section */
 		DD0100012C00000100000001 /* DeviceDetailUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD0100022C00000100000001 /* DeviceDetailUITests.swift */; };
 		AA0100012C00000100000001 /* NetScanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100012C00000100000001 /* NetScanApp.swift */; };
 		AA0100022C00000100000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100022C00000100000001 /* AppDelegate.swift */; };
 		AA0100032C00000100000001 /* NetworkDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100032C00000100000001 /* NetworkDevice.swift */; };
+		AA0300002C00000100000001 /* HealthSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0300002C00000100000001 /* HealthSample.swift */; };
 		AA0100042C00000100000001 /* NetworkPacket.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100042C00000100000001 /* NetworkPacket.swift */; };
 		AA0100052C00000100000001 /* NetworkInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100052C00000100000001 /* NetworkInterface.swift */; };
 		AA0100062C00000100000001 /* PortScanResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100062C00000100000001 /* PortScanResult.swift */; };
@@ -30,6 +44,10 @@
 		AA0100142C00000100000001 /* PacketStreamViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100142C00000100000001 /* PacketStreamViewModel.swift */; };
 		AA0100152C00000100000001 /* NetworkToolsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100152C00000100000001 /* NetworkToolsViewModel.swift */; };
 		AA0100162C00000100000001 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100162C00000100000001 /* MainTabView.swift */; };
+		AA0300042C00000100000001 /* PiHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0300042C00000100000001 /* PiHistory.swift */; };
+		AA0300032C00000100000001 /* HomeChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0300032C00000100000001 /* HomeChecks.swift */; };
+		AA0300022C00000100000001 /* HealthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0300022C00000100000001 /* HealthView.swift */; };
+		AA0300012C00000100000001 /* HealthMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0300012C00000100000001 /* HealthMonitor.swift */; };
 		AA0100172C00000100000001 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100172C00000100000001 /* DashboardView.swift */; };
 		AA0100182C00000100000001 /* NetworkSpeedGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100182C00000100000001 /* NetworkSpeedGaugeView.swift */; };
 		AA0100192C00000100000001 /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0100192C00000100000001 /* DeviceListView.swift */; };
@@ -78,6 +96,7 @@
 		BB0100012C00000100000001 /* NetScanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetScanApp.swift; sourceTree = "<group>"; };
 		BB0100022C00000100000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		BB0100032C00000100000001 /* NetworkDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkDevice.swift; sourceTree = "<group>"; };
+		BB0300002C00000100000001 /* HealthSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSample.swift; sourceTree = "<group>"; };
 		BB0100042C00000100000001 /* NetworkPacket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkPacket.swift; sourceTree = "<group>"; };
 		BB0100052C00000100000001 /* NetworkInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInterface.swift; sourceTree = "<group>"; };
 		BB0100062C00000100000001 /* PortScanResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortScanResult.swift; sourceTree = "<group>"; };
@@ -97,6 +116,10 @@
 		BB0100142C00000100000001 /* PacketStreamViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketStreamViewModel.swift; sourceTree = "<group>"; };
 		BB0100152C00000100000001 /* NetworkToolsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkToolsViewModel.swift; sourceTree = "<group>"; };
 		BB0100162C00000100000001 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		BB0300042C00000100000001 /* PiHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiHistory.swift; sourceTree = "<group>"; };
+		BB0300032C00000100000001 /* HomeChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeChecks.swift; sourceTree = "<group>"; };
+		BB0300022C00000100000001 /* HealthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthView.swift; sourceTree = "<group>"; };
+		BB0300012C00000100000001 /* HealthMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMonitor.swift; sourceTree = "<group>"; };
 		BB0100172C00000100000001 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		BB0100182C00000100000001 /* NetworkSpeedGaugeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSpeedGaugeView.swift; sourceTree = "<group>"; };
 		BB0100192C00000100000001 /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
@@ -152,6 +175,7 @@
 			children = (
 				000100012C00000100000001 /* NetScan */,
 				000100082C00000100000001 /* Products */,
+				F00000000000000000000001,
 				DD0100032C00000100000001 /* NetScanUITests */,
 			);
 			sourceTree = "<group>";
@@ -183,6 +207,7 @@
 			children = (
 				FE0100022C00000100000001 /* InventoryExport.swift */,
 				BB0100032C00000100000001 /* NetworkDevice.swift */,
+				BB0300002C00000100000001 /* HealthSample.swift */,
 				EF0100022C00000100000001 /* NetworkReport.swift */,
 				EF0100012C00000100000001 /* DeviceInventory.swift */,
 				BB0100042C00000100000001 /* NetworkPacket.swift */,
@@ -233,6 +258,10 @@
 				FE01000A2C00000100000001 /* DNSLookupView.swift */,
 				FE0100092C00000100000001 /* TroubleshooterView.swift */,
 				BB0100162C00000100000001 /* MainTabView.swift */,
+				BB0300042C00000100000001 /* PiHistory.swift */,
+				BB0300032C00000100000001 /* HomeChecks.swift */,
+				BB0300022C00000100000001 /* HealthView.swift */,
+				BB0300012C00000100000001 /* HealthMonitor.swift */,
 				BB0100172C00000100000001 /* DashboardView.swift */,
 				BB0100182C00000100000001 /* NetworkSpeedGaugeView.swift */,
 				BB0100192C00000100000001 /* DeviceListView.swift */,
@@ -266,6 +295,7 @@
 			isa = PBXGroup;
 			children = (
 				990100002C00000100000001 /* NetScan.app */,
+				F00000000000000000000003,
 				DD0100042C00000100000001 /* NetScanUITests.xctest */,
 			);
 			name = Products;
@@ -292,11 +322,11 @@
 				660100002C00000100000001 /* Sources */,
 				880100002C00000100000001 /* Frameworks */,
 				550100002C00000100000001 /* Resources */,
+				F0000000000000000000000A,
 			);
 			buildRules = (
 			);
-			dependencies = (
-			);
+			dependencies = (F0000000000000000000000B, );
 			name = NetScan;
 			productName = NetScan;
 			productReference = 990100002C00000100000001 /* NetScan.app */;
@@ -333,6 +363,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				F00000000000000000000006,
 				770100002C00000100000001 /* NetScan */,
 				DD0100052C00000100000001 /* NetScanUITests */,
 			);
@@ -376,6 +407,7 @@
 				AA0100012C00000100000001 /* NetScanApp.swift in Sources */,
 				AA0100022C00000100000001 /* AppDelegate.swift in Sources */,
 				AA0100032C00000100000001 /* NetworkDevice.swift in Sources */,
+				AA0300002C00000100000001 /* HealthSample.swift in Sources */,
 				EE0100032C00000100000001 /* InventoryViews.swift in Sources */,
 				EE0100022C00000100000001 /* NetworkReport.swift in Sources */,
 				EE0100012C00000100000001 /* DeviceInventory.swift in Sources */,
@@ -398,6 +430,10 @@
 				AA0100142C00000100000001 /* PacketStreamViewModel.swift in Sources */,
 				AA0100152C00000100000001 /* NetworkToolsViewModel.swift in Sources */,
 				AA0100162C00000100000001 /* MainTabView.swift in Sources */,
+				AA0300042C00000100000001 /* PiHistory.swift in Sources */,
+				AA0300032C00000100000001 /* HomeChecks.swift in Sources */,
+				AA0300022C00000100000001 /* HealthView.swift in Sources */,
+				AA0300012C00000100000001 /* HealthMonitor.swift in Sources */,
 				AA0100172C00000100000001 /* DashboardView.swift in Sources */,
 				AA0100182C00000100000001 /* NetworkSpeedGaugeView.swift in Sources */,
 				AA0100192C00000100000001 /* DeviceListView.swift in Sources */,
@@ -499,10 +535,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 300;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Resources/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Widget/Shared.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = NetScan;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -512,7 +549,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 3.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.netscan.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -527,10 +564,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 300;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Resources/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = Widget/Shared.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = NetScan;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -540,7 +578,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 3.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.netscan.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

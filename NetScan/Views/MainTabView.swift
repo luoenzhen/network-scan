@@ -2,15 +2,17 @@
 //  MainTabView.swift
 //  NetScan
 //
-//  Root navigation tab bar linking Dashboard, Devices, Packets, Tools, and Settings.
+//  Root navigation tab bar linking Dashboard, Devices, Health, Tools, and Settings.
 //
 
 import SwiftUI
+import Combine
 
+@MainActor
 public struct MainTabView: View {
     @StateObject private var dashboardVM = DashboardViewModel()
     @StateObject private var deviceListVM = DeviceListViewModel()
-    @StateObject private var packetStreamVM = PacketStreamViewModel()
+    @StateObject private var health = HealthMonitor()
     @ObservedObject private var shortcuts = ShortcutRouter.shared
     @State private var selectedTab = 0
     @Environment(\.scenePhase) private var scenePhase
@@ -31,9 +33,9 @@ public struct MainTabView: View {
                 }
                 .tag(1)
             
-            PacketInspectorView(viewModel: packetStreamVM)
+            HealthView(devices: deviceListVM)
                 .tabItem {
-                    Label("Packets", systemImage: "doc.text.magnifyingglass")
+                    Label("Health", systemImage: "heart.text.square")
                 }
                 .tag(2)
             
@@ -49,8 +51,11 @@ public struct MainTabView: View {
                 }
                 .tag(4)
         }
+        .environmentObject(health)
+        .onReceive(deviceListVM.$history.dropFirst()) { health.observe($0.first) }
         .accentColor(.blue)
         .onChange(of: scenePhase) { phase in
+            health.phase(phase == .active)
             if phase == .background {
                 deviceListVM.stopScan()
                 deviceListVM.pauseWatch()

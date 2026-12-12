@@ -12,7 +12,7 @@ public struct DashboardView: View {
     @ObservedObject var deviceListVM: DeviceListViewModel
     @Binding var selectedTab: Int
     @State private var navigateToDevices = false
-    @State private var navigateToPackets = false
+    @EnvironmentObject private var health: HealthMonitor
     
     public init(viewModel: DashboardViewModel, deviceListVM: DeviceListViewModel, selectedTab: Binding<Int> = .constant(0)) {
         self.viewModel = viewModel
@@ -64,6 +64,10 @@ public struct DashboardView: View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
+                    Button { selectedTab = 2 } label: {
+                        HealthCard(sample: health.rows.last { $0.profile == HealthMonitor.profile(viewModel.networkInfo) })
+                            .padding().background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18))
+                    }.buttonStyle(.plain)
                     // Network Connection Status Card (Wi-Fi vs Cellular vs Disconnected)
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
