@@ -71,7 +71,7 @@ public struct SettingsView: View {
                     HStack {
                         Text("Version")
                         Spacer()
-                        Text("5.0.0 (Build 500)")
+                        Text("5.0.1 (Build 501)")
                             .foregroundColor(.secondary)
                     }
                     

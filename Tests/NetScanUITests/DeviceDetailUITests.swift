@@ -1,6 +1,24 @@
 import XCTest
 
 final class DeviceDetailUITests: XCTestCase {
+    func testOpenNetworkAnalysis() {
+        let app = XCUIApplication()
+        app.launchEnvironment["NETSCAN_UI_TESTING"] = "1"
+        app.launch()
+        let entry = app.buttons["dashboard-analysis"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 10))
+        entry.tap()
+        XCTAssertTrue(app.buttons["Find bottlenecks"].waitForExistence(timeout: 8))
+        let mesh = app.buttons["Mesh walk test"].firstMatch
+        for _ in 0..<4 {
+            if mesh.exists && mesh.isHittable { break }
+            app.swipeUp()
+        }
+        XCTAssertTrue(mesh.isHittable)
+        mesh.tap()
+        XCTAssertTrue(app.buttons["Start a new walk"].waitForExistence(timeout: 5))
+    }
+
     func testOpenDeviceFindVendorAndReturnToList() {
         let app = XCUIApplication()
         app.launchEnvironment["NETSCAN_UI_TESTING"] = "1"

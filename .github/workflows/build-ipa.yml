@@ -75,17 +75,19 @@ jobs:
                   assert ipa.testzip() is None
                   assert "Payload/NetScan.app/NetScan" in ipa.namelist()
                   info = plistlib.loads(ipa.read("Payload/NetScan.app/Info.plist"))
-                  assert (info["CFBundleShortVersionString"], info["CFBundleVersion"]) == ("5.0.0", "500")
+                  assert (info["CFBundleShortVersionString"], info["CFBundleVersion"]) == ("5.0.1", "501")
                   assert b"Network analysis" in ipa.read("Payload/NetScan.app/NetScan")
-                  print(f"{name}: verified 5.0.0 (500) and Network analysis")
+                  print(f"{name}: verified 5.0.1 (501) and Network analysis")
                   assert ("Payload/NetScan.app/PlugIns/NetScanHealth.appex/NetScanHealth" in ipa.namelist()) == widget
           PY
+          mv build/NetScan.ipa build/NetScan-5.0.1-501.ipa
+          mv build/NetScan-no-widget.ipa build/NetScan-5.0.1-501-no-widget.ipa
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NetScan-5.0.0-500-ipa
-          path: build/NetScan*.ipa
+          name: NetScan-5.0.1-501-ipa
+          path: build/NetScan-5.0.1-501*.ipa
           if-no-files-found: error
 
       - name: Upload UI Test Results

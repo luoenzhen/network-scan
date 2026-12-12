@@ -64,6 +64,20 @@ public struct DashboardView: View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
+                    NavigationLink(destination: PathAnalysis()) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "waveform.path.ecg").font(.title2)
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text("Network analysis").font(.headline)
+                                Text("Find bottlenecks · Mesh walk · NBN")
+                                    .font(.subheadline).foregroundColor(.secondary)
+                                Text("NetScan 5.0.1 · Build 501").font(.caption.monospacedDigit())
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                        }
+                        .padding().background(Color.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 18))
+                    }.accessibilityIdentifier("dashboard-analysis")
                     Button { selectedTab = 2 } label: {
                         HealthCard(sample: health.rows.last { $0.profile == HealthMonitor.profile(viewModel.networkInfo) })
                             .padding().background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18))

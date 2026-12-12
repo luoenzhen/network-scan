@@ -1,5 +1,7 @@
 # NetScan: iOS Local Network Diagnostics
 
+**Install from [GitHub Actions](https://github.com/luoenzhen/network-scan/actions/workflows/build-ipa.yml)**: select a successful run and extract its versioned IPA artifact. The repository root IPA and example AltStore feed are v1, not updates. For build 501, open Network analysis directly on Dashboard.
+
 A native iOS network audit and diagnostic application designed for iPhone and sideloadable via **AltStore**, **Sideloadly**, or **Xcode**.
 
 NetScan discovers reachable IPv4 devices on a local network and provides TCP port scans, TCP response-time checks, and Wake-on-LAN. It measures this device's interface traffic in **KB/second**. Other devices' traffic and MAC addresses are unavailable through the current iOS implementation. The packet inspector displays clearly labeled generated examples, not captured traffic.
